@@ -8,10 +8,6 @@ from the hydrocloud console (with a backup console). Add it to your iPhone home 
 
 Powered by /hydrocloud.
 
----
-A split-flap web app for your Vestaboard: new message, message generator, schedules, saved messages,
-the 20-second break, and clear & resend. Everyone signs in through Cloudflare Access. Powered by hydrocloud.
-
 One Docker container, one port (8080). No dependencies beyond Node 20.
 
 ## What's where
