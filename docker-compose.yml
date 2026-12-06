@@ -1,0 +1,18 @@
+services:
+  vb0ard:
+    build: .
+    image: vb0ard:latest
+    container_name: vb0ard
+    restart: unless-stopped
+    ports:
+      - "8085:8080"
+    environment:
+      TZ: America/New_York
+      CF_TEAM_DOMAIN: yourteam            # yourteam.cloudflareaccess.com
+      CF_AUD: ""                          # Application Audience (AUD) tag of the peck.vb0ard.com Access app
+      HYDROCLOUD_CONSOLE: 192.168.1.20:8090        # required: primary hydrocloud console
+      HYDROCLOUD_CONSOLE_BACKUP: ""                # optional: backup console
+      HYDROCLOUD_TOKEN: ""                         # 16+ characters, same as in the console
+    volumes:
+      - ./data:/data
+      - /mnt/user/library/vestaboard:/library:ro

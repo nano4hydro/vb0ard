@@ -1,0 +1,5 @@
+data
+*.zip
+*.md
+docker-compose.yml
+vb0ard.xml

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>vb0ard</Name>
+  <Repository>vb0ard:latest</Repository>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Overview>vb0ard · a split-flap web app for your Vestaboard. Sign-in through Cloudflare Access. Powered by hydrocloud.</Overview>
+  <Category>HomeAutomation:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <Icon>https://peck.vb0ard.com/icon-512.png</Icon>
+  <Config Name="Web port" Target="8080" Default="8085" Mode="tcp" Description="Point the Cloudflare tunnel for peck.vb0ard.com here" Type="Port" Display="always" Required="true">8085</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/vb0ard" Mode="rw" Description="Saved messages, schedules, board settings" Type="Path" Display="always" Required="true">/mnt/user/appdata/vb0ard</Config>
+  <Config Name="Message library" Target="/library" Default="" Mode="ro" Description="Folder of .txt files (one message per line) for the message generator. Optional." Type="Path" Display="always" Required="false"></Config>
+  <Config Name="Cloudflare team" Target="CF_TEAM_DOMAIN" Default="" Description="Your Zero Trust team name (yourteam or yourteam.cloudflareaccess.com)" Type="Variable" Display="always" Required="true"></Config>
+  <Config Name="Cloudflare AUD tag" Target="CF_AUD" Default="" Description="Application Audience (AUD) tag of the Access application" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="hydrocloud console (primary)" Target="HYDROCLOUD_CONSOLE" Default="" Description="Required. Address of the hydrocloud console, e.g. 192.168.1.20:8090 or https://console.lan. vb0ard gets the board's API settings from here." Type="Variable" Display="always" Required="true"></Config>
+  <Config Name="hydrocloud console (backup)" Target="HYDROCLOUD_CONSOLE_BACKUP" Default="" Description="Optional. Used when the primary doesn't answer." Type="Variable" Display="always" Required="false"></Config>
+  <Config Name="hydrocloud token" Target="HYDROCLOUD_TOKEN" Default="" Description="16+ characters, the same token you set for vb0ard in the console" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Console app name" Target="HYDROCLOUD_APP" Default="vb0ard" Description="Which app's settings to ask the console for (change only if you run more than one vb0ard)" Type="Variable" Display="advanced" Required="false">vb0ard</Config>
+  <Config Name="Accept self-signed console certificate" Target="HYDROCLOUD_INSECURE" Default="0|1" Description="1 if the console uses https with a self-signed certificate" Type="Variable" Display="advanced" Required="false">0</Config>
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Description="For schedules" Type="Variable" Display="always" Required="true">America/New_York</Config>
+</Container>
